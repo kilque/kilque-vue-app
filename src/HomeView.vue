@@ -27,7 +27,7 @@
 import MainSection from '@/sections/MainSection.vue';
 import AboutSection from '@/sections/AboutSection.vue';
 import ServiceSection from '@/sections/ServiceSection.vue';
-import PortfolioSection from '@/sections/PortfolioSection.vue';
+// import PortfolioSection from '@/sections/PortfolioSection.vue';
 import ContactSection from '@/sections/ContactSection.vue';
 
 export default {
@@ -35,7 +35,7 @@ export default {
 		MainSection,
 		AboutSection,
 		ServiceSection,
-		PortfolioSection,
+		// PortfolioSection,
 		ContactSection,
 	}
 }

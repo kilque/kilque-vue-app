@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--
+        <link rel="stylesheet" href="./democss.css">
+    -->
+    <style>
+        nav {
+            text-align: center;
+            color: brown;
+            padding: 0.1em;
+            margin: 0.1em;
+            font-size: 30px;
+            border-radius: 0.5em;
+            width: 17em;
+            margin: 0 auto;
+            margin-top: 0.2em;
+        }
+        
+        #calculator {
+            margin: 0 auto;
+            padding: 1em;
+            background-color: black;
+            border-radius: 1em;
+            height: 50em;
+            width: 32em;
+        }
+        
+        .clearfix::after {
+            content: ".";
+            clear: both;
+            height: 0;
+            visibility: hidden;
+            overflow: hidden;
+            display: block;
+        }
+        
+        #input {
+            width: 100%;
+        }
+        
+        #output {
+            width: 94%;
+            height: 1.4em;
+            color: white;
+            text-align: right;
+            font-size: 6em;
+        }
+        
+        #operate>div {
+            color: rgb(50, 50, 50);
+            background-color: grey;
+            float: left;
+        }
+        
+        .item {
+            font-size: 2em;
+            padding: 1em;
+            margin: 0.5em;
+            width: 1em;
+            height: 1em;
+            text-align: center;
+            border-radius: 50%;
+            line-height: 1em;
+            cursor: pointer;
+            box-shadow: 0 0.03em rgb(224, 223, 223);
+        }
+        
+        #number>div {
+            color: white;
+            background-color: rgb(50, 50, 50);
+            float: left;
+        }
+        
+        .zero {
+            width: 5em;
+            border-radius: 96px;
+        }
+        
+        #alg>div {
+            color: white;
+            background-color: orange;
+            float: left;
+        }
+        
+        #alg {
+            float: left;
+            width: 128px;
+        }
+        
+        #input_left {
+            width: 384px;
+            float: left;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>计算机视图</nav>
+    <div id="calculator">
+        <div id="output"></div>
+        <div id="input" class="clearfix">
+            <div id="input_left">
+                <div id="operate" class="clearfix">
+                    <div class="item" onclick="hint('C');deleteC()">C</div>
+                    <div class="item" onclick="hint('±');alter('±')">±</div>
+                    <div class="item" onclick="hint('%');alter('%')">%</div>
+                </div>
+                <div id="number" class="clearfix">
+                    <div class="item" onclick="hint('7');alter('7')">7</div>
+                    <div class="item" onclick="hint('8');alter('8')">8</div>
+                    <div class="item" onclick="hint('9');alter('9')">9</div>
+                    <div class="item" onclick="hint('4');alter('4')">4</div>
+                    <div class="item" onclick="hint('5');alter('5')">5</div>
+                    <div class="item" onclick="hint('6');alter('6')">6</div>
+                    <div class="item" onclick="hint('1');alter('1')">1</div>
+                    <div class="item" onclick="hint('2');alter('2')">2</div>
+                    <div class="item" onclick="hint('3');alter('3')">3</div>
+                    <div class="item zero" onclick="hint('0');alter('0')">0</div>
+                    <div class="item" onclick="hint('.');alter('.')">.</div>
+                </div>
+            </div>
+            <div id="alg" class="clearfix">
+                <div class="item" onclick="hint('÷');alter('÷')">÷</div>
+                <div class="item" onclick="hint('×');alter('×')">×</div>
+                <div class="item" onclick="hint('-');alter('-')">-</div>
+                <div class="item" onclick="hint('+');alter('+')">+</div>
+                <div class="item" onclick="hint('=');tol()">=</div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    function hint(params) {
+        if (params == "±") {
+            window.alert("这个无效，请清空重新填写")
+        }
+
+    }
+
+    function deleteC() {
+        document.getElementById("output").innerText = ""
+    }
+
+    function alter(params) {
+        value_ = document.getElementById("output").innerText
+        console.log(value_)
+        if (params == '×') {
+            params = "*"
+        } else if (params == '÷') {
+            params = "/"
+        }
+        document.getElementById("output").innerText = value_ + params
+    }
+
+    function tol(params) {
+        try {
+            value_ = document.getElementById("output").innerText
+            console.log(eval(value_))
+            document.getElementById("output").innerText = eval(value_)
+        } catch {
+            window.alert("格式错误，请清空重新填写")
+        }
+    }
+</script>
+
+</html>

@@ -3,8 +3,8 @@
     <nav class="w-screen fixed bg-opacity-90 bg-white p-4 lg:px-20 flex justify-between z-50">
 		<!-- Logo start -->
 		<div class="h-full flex flex-col justify-center">
-			<p class="tracking-widest font-semibold">LANDING</p>
-			<p class="tracking-widest font-light">PHOTOGRAPHY</p>
+			<p class="tracking-widest font-semibold">KillerQueen</p>
+			<p class="tracking-widest font-light">profile</p>
 		</div>
 		<!-- Logo end -->
 
@@ -21,17 +21,13 @@
 				<p class="mx-4">Home</p>
 			</a>
 
-			<a href="#" role="menuitem">
+			<a href="#services-section" role="menuitem">
 				<p class="mx-4">About</p>
 			</a>
 
 			<a href="#" role="menuitem">
-				<p class="mx-4">Explore</p>
+				<p class="mx-4"><a href="https://www.google.com/">Explore</a></p>
 			</a>
-
-			<button class="btn" role="menuitem">
-				Contact us
-			</button>
 			<!-- Links end -->
 		</div>
 		<!-- Menu content end -->
