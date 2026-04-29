@@ -1,129 +1,124 @@
 <template>
-    <section id="contact-section" class="px-12 lg:px-32 py-16 relative">
-        <h1 class="uppercase text-5xl mb-4 font-semibold">
-            Say something.
-        </h1>
+  <section id="contact-section" class="content-section section-shell">
+    <div class="section-heading">
+      <p class="eyebrow">Contact</p>
+      <h2>留一句话吧</h2>
+      <p class="section-description">
+        原有留言逻辑继续保留。如果你愿意，可以在这里留下短短一句。
+      </p>
+    </div>
 
-        <div id="container">
-            <h1>留言板</h1>
-            <div id="input-section">
-                <label>
-                    <textarea id="input-message"></textarea>
-                    <button id="submit-button">提交</button>
-                </label>
-            </div>
-            <div id="messages">
-                <!-- 留言将动态插入到这里 -->
-            </div>
+    <div class="contact-grid">
+      <article class="surface-card contact-card">
+        <label class="contact-label" for="contact-message">你的留言</label>
+        <textarea
+          id="contact-message"
+          v-model="messageInput"
+          class="contact-textarea"
+          placeholder="写点什么都可以。"
+        />
+        <div class="contact-actions">
+          <button
+            type="button"
+            class="button-primary"
+            :disabled="isSubmitting"
+            @click="submitMessage"
+          >
+            {{ isSubmitting ? '提交中...' : '提交留言' }}
+          </button>
+          <p class="contact-status">{{ statusText }}</p>
         </div>
-    </section>
+      </article>
+
+      <article class="surface-card contact-feed">
+        <div class="contact-feed-head">
+          <h3>最新留言</h3>
+          <button type="button" class="quote-refresh" @click="loadMessages">刷新</button>
+        </div>
+
+        <p v-if="isLoading" class="contact-hint">留言加载中...</p>
+        <p v-else-if="!messages.length" class="contact-hint">暂时还没有留言。</p>
+
+        <div v-else class="message-list">
+          <div v-for="(message, index) in messages" :key="`${message}-${index}`" class="message-item">
+            {{ message }}
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
 </template>
 
 <script>
+const QUERY_URL = 'http://43.138.18.35/kilqueblog/Index/queryDatabase';
+const ADD_URL = 'http://43.138.18.35/kilqueblog/Index/addDatabase';
+
 export default {
-    mounted() {
-        // ====== 你的JS代码直接复制到这里，只需微调 ======
-        const inputMessage = document.getElementById("input-message");
-        const submitButton = document.getElementById("submit-button");
-        const messagesContainer = document.getElementById("messages");
-        var messages = []
+  data() {
+    return {
+      messageInput: '',
+      messages: [],
+      isLoading: false,
+      isSubmitting: false,
+      statusText: '欢迎留下你想说的话。'
+    };
+  },
+  mounted() {
+    this.loadMessages();
+  },
+  methods: {
+    async requestMessageList(url, payload) {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: new URLSearchParams({ data: payload })
+      });
 
+      if (!response.ok) {
+        throw new Error(`request failed: ${response.status}`);
+      }
 
-        // 加载已有留言
-        var xhr = new XMLHttpRequest();
-        xhr.open("POST", "http://43.138.18.35/kilqueblog/Index/queryDatabase", true);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.onreadystatechange = function () {
-            if (this.readyState === XMLHttpRequest.DONE && this.status === 200) {
-                var resdata = JSON.parse(this.responseText)
-                console.log(resdata)
-                messagesContainer.innerHTML = "";
-                for (var i = 0; i < resdata.length; i++) {
-                    const messageElement = document.createElement("div");
-                    messageElement.classList.add("message");
-                    messageElement.textContent = resdata[i].content;
-                    messagesContainer.appendChild(messageElement);
-                }
-                inputMessage.value = "";
-            }
-        };
-        xhr.send("data=" + "请求发送成功");
+      return response.json();
+    },
+    async loadMessages() {
+      this.isLoading = true;
+      this.statusText = '正在同步留言...';
 
-        // 提交新留言
-        submitButton.addEventListener("click", function () {
-            const message = inputMessage.value;
-            if (message) {
-                messages.push(message)
-                console.log(messages)
-                var xhr = new XMLHttpRequest();
-                xhr.open("POST", "http://43.138.18.35/kilqueblog/Index/addDatabase", true);
-                xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-                xhr.onreadystatechange = function () {
-                    if (this.readyState === XMLHttpRequest.DONE && this.status === 200) {
-                        var resdata = JSON.parse(this.responseText)
-                        console.log(resdata)
-                        messagesContainer.innerHTML = "";
-                        for (var i = 0; i < resdata.length; i++) {
-                            const messageElement = document.createElement("div");
-                            messageElement.classList.add("message");
-                            messageElement.textContent = resdata[i].content;
-                            messagesContainer.appendChild(messageElement);
-                        }
-                        inputMessage.value = "";
-                    }
-                };
+      try {
+        const result = await this.requestMessageList(QUERY_URL, '请求发送成功');
+        this.messages = result.map((item) => item.content);
+        this.statusText = '留言已更新。';
+      } catch (error) {
+        console.log(error);
+        this.statusText = '留言暂时加载失败。';
+      } finally {
+        this.isLoading = false;
+      }
+    },
+    async submitMessage() {
+      const message = this.messageInput.trim();
+      if (!message) {
+        this.statusText = '先写一点内容再提交吧。';
+        return;
+      }
 
-                xhr.send("data=" + message);
-                inputMessage.value = "";
-            }
-        });
-        // ====== 代码结束 ======
+      this.isSubmitting = true;
+      this.statusText = '正在提交...';
+
+      try {
+        const result = await this.requestMessageList(ADD_URL, message);
+        this.messages = result.map((item) => item.content);
+        this.messageInput = '';
+        this.statusText = '提交成功，已经帮你刷新留言。';
+      } catch (error) {
+        console.log(error);
+        this.statusText = '提交失败，稍后再试试。';
+      } finally {
+        this.isSubmitting = false;
+      }
     }
+  }
 };
 </script>
-
-<style>
-#container {
-    width: 500px;
-    margin: 3rem auto 0 auto;
-    text-align: center;
-}
-#container h1 {
-    font-size: 1.5rem;
-}
-#input-section {
-    margin-top: 20px;
-}
-
-#input-message {
-    width: 100%;
-    height: 100px;
-    padding: 10px;
-    font-size: 16px;
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    margin-bottom: 20px;
-}
-
-#submit-button {
-    padding: 10px 20px;
-    font-size: 16px;
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-#messages {
-    margin-top: 20px;
-}
-
-.message {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    margin-bottom: 20px;
-}
-</style>

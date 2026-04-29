@@ -1,31 +1,29 @@
 <template>
-	<!-- Navbar start -->
-	<navbar-element></navbar-element>
-	<!-- Navbar end -->
-
-	<!-- Rendered view start -->
-	<home-view></home-view>
-	<!-- Rendered view end -->
-
-	<!-- Footer start -->
-	<footer-element></footer-element>
-	<!-- Footer end -->
+  <div class="app-shell">
+    <navbar-element
+      :search-query="searchQuery"
+      @update-search="searchQuery = $event"
+    />
+    <router-view v-slot="{ Component }">
+      <component :is="Component" :search-query="searchQuery" />
+    </router-view>
+    <footer-element />
+  </div>
 </template>
 
 <script>
 import NavbarElement from '@/components/NavbarElement.vue';
 import FooterElement from '@/components/FooterElement.vue';
-import HomeView from '@/HomeView.vue';
 
 export default {
-	components: {
-		HomeView,
-		FooterElement,
-		NavbarElement
-	}
-}
+  components: {
+    FooterElement,
+    NavbarElement
+  },
+  data() {
+    return {
+      searchQuery: ''
+    };
+  }
+};
 </script>
-
-<style>
-
-</style>

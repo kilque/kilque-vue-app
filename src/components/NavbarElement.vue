@@ -1,56 +1,79 @@
 <template>
-    <!-- Navbar start -->
-    <nav class="w-screen fixed bg-opacity-90 bg-white p-4 lg:px-20 flex justify-between z-50">
-		<!-- Logo start -->
-		<div class="h-full flex flex-col justify-center">
-			<p class="tracking-widest font-semibold">KillerQueen</p>
-			<p class="tracking-widest font-light">profile</p>
-		</div>
-		<!-- Logo end -->
+  <header class="site-header">
+    <nav class="nav-shell section-shell" aria-label="Primary">
+      <router-link to="/" class="brand-mark">
+        <span class="brand-title">kilque</span>
+        <span class="brand-subtitle">personal space</span>
+      </router-link>
 
-		<!-- Toggler start -->
-		<button role="menubar" class="md:hidden" @click="navToggle()">
-			<i class="fa-solid fa-bars text-2xl"></i>
-		</button>
-		<!-- Toggler end -->
+      <button
+        class="nav-toggle"
+        type="button"
+        :aria-expanded="isOpen ? 'true' : 'false'"
+        aria-controls="site-menu"
+        @click="isOpen = !isOpen"
+      >
+        <span class="sr-only">Toggle navigation</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="1.8"
+          />
+        </svg>
+      </button>
 
-		<!-- Menu content start -->
-		<div class="absolute left-0 right-0 translate-y-16 bg-opacity-90 bg-white md:bg-none md:bg-opacity-0 shadow hidden md:flex flex-col gap-4 items-center p-4 md:flex-row md:static md:shadow-none md:translate-y-0" role="menu" aria-expanded="false">
-			<!-- Links start -->
-			<a href="#" role="menuitem">
-				<p class="mx-4">Home</p>
-			</a>
+      <div id="site-menu" class="nav-menu" :class="{ open: isOpen }">
+        <div class="nav-links">
+          <router-link to="/" @click="closeMenu">Home</router-link>
+          <router-link to="/about" @click="closeMenu">About</router-link>
+          <router-link to="/tools" @click="closeMenu">Tools</router-link>
+          <router-link to="/contact" @click="closeMenu">Contact</router-link>
+        </div>
 
-			<a href="#services-section" role="menuitem">
-				<p class="mx-4">About</p>
-			</a>
-
-			<a href="#" role="menuitem">
-				<p class="mx-4"><a href="https://www.google.com/">Explore</a></p>
-			</a>
-			<!-- Links end -->
-		</div>
-		<!-- Menu content end -->
-	</nav>
-    <!-- Navbar end -->
+        <label class="nav-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M11 5a6 6 0 1 1 0 12a6 6 0 0 1 0-12Zm8 14l-3.2-3.2"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            />
+          </svg>
+          <input
+            :value="searchQuery"
+            type="search"
+            placeholder="搜索"
+            @input="$emit('update-search', $event.target.value)"
+          >
+        </label>
+      </div>
+    </nav>
+  </header>
 </template>
 
 <script>
-
 export default {
-    methods: {
-		// Toogle navbar mode 
-        navToggle() {
-			let menu = document.querySelector("[role='menu']");
-			let isExpanded = menu.getAttribute('aria-expanded');
-			menu.setAttribute('aria-expanded', !isExpanded);
-			menu.classList.toggle('hidden');
-			menu.classList.toggle('flex');
-		}
+  props: {
+    searchQuery: {
+      type: String,
+      default: ''
     }
-}
+  },
+  emits: ['update-search'],
+  data() {
+    return {
+      isOpen: false
+    };
+  },
+  methods: {
+    closeMenu() {
+      this.isOpen = false;
+    }
+  }
+};
 </script>
-
-<style>
-
-</style>

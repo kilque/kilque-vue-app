@@ -1,27 +1,37 @@
 <template>
-    <!-- About section start -->
-	<section id="about-section" class="px-12 lg:px-32 py-16 border-t border-stone-500 relative border-b border-gray-200 pb-8">
-        <!-- Main text start -->
-		<h1 class="uppercase text-5xl mb-4 font-semibold ">
-			ABOUT ME
-		</h1>
-        <div class="resume"><h1><a href="/杨刚简历2026.docx" download>点击下载我的简历-work文档版</a></h1></div>
-        <!-- Circle start -->
-        <div class="bg-neutral-200 h-44 w-44 md:h-52 md:w-52 rounded-full absolute top-0 -left-20 mt-16 -z-20"></div>
-        <!-- Circle end -->
-	</section>
-	<!-- About section end -->
+  <section id="about-section" class="content-section section-shell">
+    <div class="section-heading">
+      <p class="eyebrow">About</p>
+      <h2>欢迎来到这里</h2>
+    </div>
+
+    <div class="about-grid">
+      <article class="surface-card about-card">
+        <p>
+          这里会慢慢放一些我想留住的内容。可能是简短介绍，可能是学习文档，也可能只是做过的小工具。
+        </p>
+        <p>
+          如果你刚好路过，希望你能在这里看到一点轻松，也看到一点认真生活的痕迹。
+        </p>
+      </article>
+
+      <article class="surface-card about-card">
+        <p class="about-label">欢迎语</p>
+        <p>
+          愿你今天顺利，愿你最近有新的灵感，愿每一次打开这个页面都不会太匆忙。
+        </p>
+        <a class="inline-link" :href="resumeHref" download>下载我的简历</a>
+      </article>
+    </div>
+  </section>
 </template>
 
 <script>
 export default {
-
-}
+  data() {
+    return {
+      resumeHref: encodeURI('/软件测试_杨刚简历2026.docx')
+    };
+  }
+};
 </script>
-
-<style>
-.resume{
-    margin: 20px 0 3rem 0;
-    font-size: 18px;
-}
-</style>
